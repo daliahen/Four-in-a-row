@@ -1,16 +1,45 @@
-# React + Vite
+# Four-in-a-Row (Connect 4) — React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small interactive Connect Four style game built with React and Vite. The app lets two players choose colors, set board dimensions, take turns dropping pieces into a grid, and tracks round winners and persistent player scores.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Responsive game board with adjustable width and height (min 4, max 20).
+- Two-player local gameplay (players choose colors).
+- Gravity-based piece placement (pieces fall to the lowest empty cell in a column).
+- Win detection: horizontal, vertical, and diagonal 4-in-a-row.
+- Simple persistent scoring across rounds (scores persist until the app is refreshed or reset in code).
+- Reset board to start a new round while keeping scores.
 
-## React Compiler
+## Project structure (important files)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `index.html` — App entry HTML
+- `src/main.jsx` — React entry
+- `src/App.jsx` — Top-level app component
+- `src/companents/MenuScreen.jsx` — Board settings and game start UI
+- `src/companents/Board.jsx` — Game logic and board rendering
+- `src/companents/*.css` — Component styles
+- `package.json` — Scripts and dependencies
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+1. Install dependencies
+
+```cmd
+npm install
+```
+
+2. Start the dev server
+
+```cmd
+npm run dev
+```
+
+## Gameplay / Usage
+
+1. On the menu screen choose the board width/height (both between 4 and 20) and pick each player's color.
+2. Start the game. Players click a cell in the column they want to drop into. The piece will fall to the lowest available cell in that column.
+3. Players alternate turns. The UI shows the current player's color and points.
+4. When a player connects four pieces in a row (horizontal, vertical, or diagonal) the winner is declared and the round ends.
+5. Click Reset to clear the board and start a new round (scores persist across rounds by default in the implementation).
